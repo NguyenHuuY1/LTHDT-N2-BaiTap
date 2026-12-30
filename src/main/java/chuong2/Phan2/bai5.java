@@ -5,69 +5,99 @@ import java.util.Collections;
 import java.util.Scanner;
 
 public class bai5 {
-    public static void main(String[] args) {
-        int choose;
-        Scanner sc = new Scanner(System.in);
+    Scanner sc = new Scanner(System.in);
+    ArrayList<String> ds = new ArrayList<>();
 
-        ArrayList<String> bai5 = new ArrayList<>();
+    void nhap() {
+        System.out.println("__________________________");
+        System.out.println("Nhap danh sach ho ten");
+        System.out.print("Nhap so luong danh sach:");
+        int n = sc.nextInt();
+        sc.nextLine();
+        for (int i = 0; i < n; i++) {
+            System.out.print("Nhap ho ten:");
+            ds.add(sc.nextLine());
+        }
+    }
+
+    void xuat() {
+        System.out.println("____________________________________");
+        System.out.println("Xuat danh sach");
+        System.out.println(ds);
+    }
+
+    void sapxep() {
+        System.out.println("_____________________________");
+        System.out.println("Sap xep danh sach");
+        Collections.sort(ds,Collections.reverseOrder());
+        System.out.println(ds);
+    }
+
+    void ngaunhien() {
+        System.out.println("_____________________________________");
+        System.out.println("Xuat danh sach sap xep ngau nhien");
+        Collections.shuffle(ds);
+        System.out.println(ds);
+    }
+
+    void xoa() {
+        System.out.println("____________________________________");
+        System.out.print("Nhap ho ten can xoa:");
+        String delete = sc.nextLine();
+        boolean check = true;
+        for (int i = 0; i < ds.size(); i++) {
+            if (ds.get(i).equalsIgnoreCase(delete)) {
+                ds.remove(i);
+                check = true;
+            }
+        }
+        if (!check) {
+            System.out.println("Khong tim thay ten trong danh sach");
+        } else {
+            System.out.println("Da tim thay ten trong danh sach");
+            System.out.println(ds);
+        }
+    }
+
+    void menu() {
+        int chon;
         do {
-            System.out.println("----------Menu-----------");
-            System.out.println("1.Nhap danh sach va ho ten");
-            System.out.println("2.Xuat thong tin danh sach ");
-            System.out.println("3.Xuat danh sach ngau nhien");
-            System.out.println("4.Sap xep danh sach");
-            System.out.println("5.Tim va xoa ho ten nhap tu ban phim");
-            System.out.println("0.Thoat");
-            System.out.println("-------------------------------");
+            System.out.println("---------Menu-----------");
+            System.out.println("1.Nhap danh sach");
+            System.out.println("2.Xuat danh sach");
+            System.out.println("3.Sap xep danh sach giam dan");
+            System.out.println("4.Sap xep danh sach ngau nhien");
+            System.out.println("5.Xoa ten trong danh sach");
+            System.out.println("6. Thoat");
+            System.out.println("-------------------------");
             System.out.print("Nhap lua chon: ");
-            choose = sc.nextInt();
+            chon = sc.nextInt();
             sc.nextLine();
-            switch (choose) {
+            switch (chon) {
                 case 1:
-                    System.out.println("---Nhap danh sach----");
-                    System.out.print("Nhap so luong phan tu cua danh sach: ");
-                    int n = sc.nextInt();
-                    sc.nextLine();
-                    for (int i = 0; i < n; i++) {
-                        System.out.print("Nhap ho ten: ");
-                        bai5.add(sc.nextLine());
-                    }
+                    nhap();
                     break;
-
                 case 2:
-                    System.out.println("Danh sach:");
-                    System.out.println(bai5);
+                    xuat();
                     break;
-
                 case 3:
-                    System.out.println("Xep danh sach ngau nhien:");
-                    Collections.shuffle(bai5);
-                    System.out.println(bai5);
+                    sapxep();
                     break;
                 case 4:
-                    System.out.println("Sap xep danh sach giam dan:");
-                    Collections.sort(bai5, Collections.reverseOrder());
-                    System.out.println(bai5);
+                    ngaunhien();
                     break;
                 case 5:
-                    System.out.println("Nhap ten muon xoa:");
-                    String delete = sc.nextLine();
-                    for (int i = 0; i < bai5.size(); i++) {
-                        if (bai5.get(i).equals(delete)) {
-                            bai5.remove(i);
-                            break;
-                        }
-                    }
-                    System.out.println("Danh sach sau khi xoa:");
-                    System.out.println(bai5);
+                    xoa();
                     break;
                 case 0:
-                    System.out.println("Thoat chuong trinh.");
-                    break;
-
+                    System.out.println("Thoat chuong trinh!");
                 default:
                     break;
             }
-        } while (choose != 0);
+        } while (chon != 0);
+    }
+    public static void main(String[] args) {
+        bai5 ds1 = new bai5();
+        ds1.menu();
     }
 }
