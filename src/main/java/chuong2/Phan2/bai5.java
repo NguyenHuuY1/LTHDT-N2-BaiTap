@@ -8,9 +8,7 @@ public class bai5 {
     public static void main(String[] args) {
         int choose;
         Scanner sc = new Scanner(System.in);
-        System.out.print("Nhap so luong phan tu cua danh sach: ");
-        int n = sc.nextInt();
-        sc.nextLine();
+
         ArrayList<String> bai5 = new ArrayList<>();
         do {
             System.out.println("----------Menu-----------");
@@ -27,6 +25,9 @@ public class bai5 {
             switch (choose) {
                 case 1:
                     System.out.println("---Nhap danh sach----");
+                    System.out.print("Nhap so luong phan tu cua danh sach: ");
+                    int n = sc.nextInt();
+                    sc.nextLine();
                     for (int i = 0; i < n; i++) {
                         System.out.print("Nhap ho ten: ");
                         bai5.add(sc.nextLine());
